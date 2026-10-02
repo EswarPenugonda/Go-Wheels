@@ -1,7 +1,7 @@
 #ifndef CARD_PAYMENT_H
 #define CARD_PAYMENT_H
 
-#include "Payment.h"
+#include "include/payment.h"
 
 class CardPayment : public Payment
 {
