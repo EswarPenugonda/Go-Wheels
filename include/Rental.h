@@ -6,17 +6,17 @@ using namespace std;
 
 class Rental{
     private:
-        string rentalId;
-        string customerId;
-        string vehicleId;
+        string rentalId = "";
+        string customerId = "";
+        string vehicleId = "";
 
-        string rentalDate;
-        string returnDate;
+        string rentalDate = "";
+        string returnDate = "";
 
-        int numberOFDays;
-        double totalCost;
+        int numberOfDays = 0;
+        double totalCost = 0.0;
 
-        bool active;
+        bool active = false;
 
     public:
         Rental();
