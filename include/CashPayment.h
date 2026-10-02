@@ -1,7 +1,7 @@
 #ifndef CASH_PAYMENT_H
 #define CASH_PAYMENT_H
 
-#include "Payment.h"
+#include "include/payment.h"
 
 class CashPayment : public Payment
 {
