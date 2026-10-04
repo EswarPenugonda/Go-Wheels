@@ -1,27 +1,24 @@
-#ifndef BIKE_H
-#define BIKE_H
+#pragma once
 
 #include "Vehicle.h"
 
 class Bike : public Vehicle
 {
-    private:
-        int engineCapacity;
+private:
+    int engineCapacity;
 
-    public:
-        Bike(
-            string VehicleId,
-            string brand,
-            string model,
-            double rentalRate,
-            int engineCapacity
-        );
+public:
+    Bike(
+        string id,
+        const string &brand,
+        const string &model,
+        double rentPerDay,
+        int engineCapacity
+    );
 
-        void displayDetails() const override;
-        
-        double calculateRent(int days) const override;
+    double calculateRent(int days) const override;
 
-        int getEngineCapacity() const;
+    void displayDetails() const override;
+
+    int getEngineCapacity() const;
 };
-
-#endif
