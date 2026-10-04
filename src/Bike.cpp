@@ -4,39 +4,29 @@
 using namespace std;
 
 Bike::Bike(
-    string Vid,
-    string brd,
-    string model,
-    double renrte,
-    int enecpy
-) 
-   : Vehicle(Vid, brd, model, renrte)
+    string id,
+    const string &brand,
+    const string &model,
+    double rentPerDay,
+    int engineCapacity
+)
+    : Vehicle(id, brand, model, rentPerDay)
 {
-    this->engineCapacity = enecpy;
+    this->engineCapacity = engineCapacity;
+}
+
+double Bike::calculateRent(int days) const
+{
+    return rentPerDay * days;
 }
 
 void Bike::displayDetails() const
 {
-    cout << "\n----------------------------\n";
-    cout << "Vehicle Type : Bike\n";
-    cout << "Vehicle ID   :" << vehicleId << "\n";
-    cout << "Brand        :" << brand << "\n";
-    cout << "Model        :" << model << "\n";
-    cout << "Engine       :" << engineCapacity << "CC" << "\n";
-    cout << "Rate/Day     : Rs." << rentalRate << "\n";
-    cout << "Status       :";
+    cout << "\n--- Bike Details ---\n";
 
-    if(available) cout << "Available";
-    else cout << "Rented" ;
+    Vehicle::displayDetails();
 
-    cout << "\n";
-
-    cout << "------------------------------\n";
-}
-    
-double Bike::calculateRent(int days) const
-{
-    return rentalRate*days;
+    cout << "Engine       : " << engineCapacity << " CC" << endl;
 }
 
 int Bike::getEngineCapacity() const
