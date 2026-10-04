@@ -6,52 +6,80 @@ using namespace std;
 void RentalManager::addRental(const Rental& rental)
 {
     rentals.push_back(rental);
+
+    cout << "\nRental record created successfully.\n";
 }
 
-Rental*  RentalManager::findRentalById(const string& rentalId)
+Rental* RentalManager::findRentalById(
+    const string& rentalId
+)
 {
-    for(int i = 0; i < rentals.size(); i++){
-        if(rentals[i].getRentalId() == rentalId){
-            return &rentals[i];
+    for (auto& rental : rentals)
+    {
+        if (rental.getRentalId() == rentalId)
+        {
+            return &rental;
         }
     }
+
     return nullptr;
-}
-
-vector<Rental> RentalManager::getActiveRentals() const
-{
-    vector<Rental> result;
-
-    for(int i = 0; i < rentals.size(); i++){
-        if(rentals[i].isActive()){
-            result.push_back(rentals[i]);
-        }
-    }
-    return result;
 }
 
 void RentalManager::displayAllRentals() const
 {
-    if(rentals.empty()){
-        cout << "No rental records found.\n";
+    if (rentals.empty())
+    {
+        cout << "\nNo rental records found.\n";
         return;
     }
 
-    for(int i = 0; i < rentals.size(); i++){
-        cout << "\n--------------------------\n";
-        rentals[i].displayDetails();
+    cout << "\n========== ALL RENTALS ==========\n";
+
+    for (const auto& rental : rentals)
+    {
+        rental.displayDetails();
     }
 }
 
-bool RentalManager::returnRental(const string& rentalId, const string& returnDate)
+void RentalManager::displayCustomerRentals(
+    const string& customerId
+) const
+{
+    bool found = false;
+
+    cout << "\n========== CUSTOMER RENTALS ==========\n";
+
+    for (const auto& rental : rentals)
+    {
+        if (rental.getCustomerId() == customerId)
+        {
+            rental.displayDetails();
+            found = true;
+        }
+    }
+
+    if (!found)
+    {
+        cout << "No rentals found for this customer.\n";
+    }
+}
+
+bool RentalManager::completeRental(
+    const string& rentalId
+)
 {
     Rental* rental = findRentalById(rentalId);
 
-    if(rental == nullptr){return false;}
+    if (rental == nullptr)
+    {
+        return false;
+    }
 
-    if(!rental->isActive()){return false;}
+    if (!rental->isActive())
+    {
+        return false;
+    }
 
-    rental->setReturnDate(returnDate);
     rental->setActive(false);
 
     return true;

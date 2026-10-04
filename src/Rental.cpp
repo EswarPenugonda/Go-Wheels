@@ -3,53 +3,84 @@
 
 using namespace std;
 
-Rental::Rental() = default;
-
 Rental::Rental(
-    string rId,
-    string custId,
-    string veId,
-    string rDte,
-    int nofdys,
-    double tcst
+    string rentalId,
+    string customerId,
+    string vehicleId,
+    string rentalDate,
+    int numberOfDays,
+    double totalCost
 )
 {
-    this->rentalId = rId;
-    this->customerId = custId;
-    this->vehicleId = veId;
-    this->rentalDate = rDte;
-    this->numberOfDays = nofdys;
-    
-    returnDate = "";
+    this->rentalId = rentalId;
+    this->customerId = customerId;
+    this->vehicleId = vehicleId;
+    this->rentalDate = rentalDate;
+    this->numberOfDays = numberOfDays;
+    this->totalCost = totalCost;
+
     active = true;
 }
 
-string Rental::getRentalId() const{return rentalId;}
+string Rental::getRentalId() const
+{
+    return rentalId;
+}
 
-string Rental::getCustomerId() const{return customerId;}
+string Rental::getCustomerId() const
+{
+    return customerId;
+}
 
-string Rental::getVehicleId() const{return vehicleId;}
+string Rental::getVehicleId() const
+{
+    return vehicleId;
+}
 
-string Rental::getRentalDate() const{return rentalDate;}
+string Rental::getRentalDate() const
+{
+    return rentalDate;
+}
 
-string Rental::getReturnDate() const{return returnDate;}
+int Rental::getNumberOfDays() const
+{
+    return numberOfDays;
+}
 
-int Rental::getNumberOfDays() const{return numberOfDays;}
+double Rental::getTotalCost() const
+{
+    return totalCost;
+}
 
-double Rental::getTotalCost() const{return totalCost;}
+bool Rental::isActive() const
+{
+    return active;
+}
 
-void  Rental::setReturnDate(string rdte){this->returnDate = rdte;}
-
-void Rental::setActive(bool active){this->active = active;}
+void Rental::setActive(bool active)
+{
+    this->active = active;
+}
 
 void Rental::displayDetails() const
 {
-    cout << "Rental ID   :" << rentalId << "\n";
-    cout << "Customer ID :" << customerId << "\n";
-    cout << "Vehicle ID  :" << vehicleId << "\n";
-    cout << "Rental ID   :" << rentalDate << "\n";
-    cout << "Return Date :" << (returnDate.empty() ? "Not Returned Yet" : returnDate) << "\n";
-    cout << "Days        :" << numberOfDays << "\n";
-    cout << "Total Cost  :" << totalCost << "\n";
-    cout << "Staus       :" << (active ? "Active" : "Completed") << "\n";
+    cout << "\n-----------------------------\n";
+
+    cout << "Rental ID    : " << rentalId << endl;
+    cout << "Customer ID  : " << customerId << endl;
+    cout << "Vehicle ID   : " << vehicleId << endl;
+    cout << "Rental Date  : " << rentalDate << endl;
+    cout << "Days         : " << numberOfDays << endl;
+    cout << "Total Cost   : Rs. " << totalCost << endl;
+
+    cout << "Status       : ";
+
+    if (active)
+        cout << "Active";
+    else
+        cout << "Completed";
+
+    cout << endl;
+
+    cout << "-----------------------------\n";
 }

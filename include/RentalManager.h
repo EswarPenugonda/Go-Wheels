@@ -7,25 +7,25 @@
 
 using namespace std;
 
-class RentalManager{
-    private:
-        vector<Rental> rentals;
+class RentalManager
+{
+private:
+    vector<Rental> rentals;
 
-    public:
-        void addRental(const Rental &rental);
-        
-        Rental* findRentalById(const string& rentalId);
+public:
+    void addRental(const Rental& rental);
 
-        vector<Rental> getCustomerRentals(const string& customerId) const;
+    Rental* findRentalById(const string& rentalId);
 
-        vector<Rental> getActiveRentals() const;
+    void displayAllRentals() const;
 
-        void displayAllRentals() const;
+    void displayCustomerRentals(
+        const string& customerId
+    ) const;
 
-        bool returnRental(
-            const string& rentalId,
-            const string& returnDate
-        );
+    bool completeRental(
+        const string& rentalId
+    );
 };
 
 #endif

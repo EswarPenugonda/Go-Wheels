@@ -4,47 +4,42 @@
 #include <string>
 using namespace std;
 
-class Rental{
-    private:
-        string rentalId = "";
-        string customerId = "";
-        string vehicleId = "";
+class Rental
+{
+private:
+    string rentalId;
+    string customerId;
+    string vehicleId;
+    string rentalDate;
 
-        string rentalDate = "";
-        string returnDate = "";
+    int numberOfDays;
+    double totalCost;
 
-        int numberOfDays = 0;
-        double totalCost = 0.0;
+    bool active;
 
-        bool active = false;
+public:
+    Rental(
+        string rentalId,
+        string customerId,
+        string vehicleId,
+        string rentalDate,
+        int numberOfDays,
+        double totalCost
+    );
 
-    public:
-        Rental();
+    string getRentalId() const;
+    string getCustomerId() const;
+    string getVehicleId() const;
+    string getRentalDate() const;
 
-        Rental(
-            string rentalId,
-            string customerId,
-            string vehicleId,
-            string rentalDate,
-            int numberOfDays,
-            double totalCost
-        );
+    int getNumberOfDays() const;
+    double getTotalCost() const;
 
-        string getRentalId() const;
-        string getCustomerId() const;
-        string getVehicleId() const;
+    bool isActive() const;
 
-        string getRentalDate() const;
-        string getReturnDate() const;
+    void setActive(bool active);
 
-        int getNumberOfDays() const;
-        double getTotalCost() const;
-
-        bool isActive() const;
-
-        void setReturnDate(string returnDate);
-        void setActive(bool active);
-
-        void displayDetails() const;
+    void displayDetails() const;
 };
-#endif // RENTAL_H
+
+#endif
