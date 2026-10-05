@@ -5,7 +5,7 @@ using namespace std;
 
 Rental::Rental(
     string rentalId,
-    string customerId,
+    int customerId,
     string vehicleId,
     string rentalDate,
     int numberOfDays,
@@ -27,7 +27,7 @@ string Rental::getRentalId() const
     return rentalId;
 }
 
-string Rental::getCustomerId() const
+int Rental::getCustomerId() const
 {
     return customerId;
 }

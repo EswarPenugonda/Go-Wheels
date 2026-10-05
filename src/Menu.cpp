@@ -98,7 +98,7 @@ void Menu::customerMenu(){
                 break;
 
             case 5:
-            {    string customerId;
+            {    int customerId;
                 
                 cout << "\nEnter Customer ID: ";
                 cin >> customerId;
@@ -175,7 +175,7 @@ void Menu::adminMenu()
 
 void Menu::rentVehicle()
 {
-    string customerId;
+    int customerId;
     string vehicleId;
     string rentalId;
     string rentalDate;

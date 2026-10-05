@@ -19,7 +19,7 @@ public:
     void displayAllRentals() const;
 
     void displayCustomerRentals(
-        const string& customerId
+        const int& customerId
     ) const;
 
     bool completeRental(

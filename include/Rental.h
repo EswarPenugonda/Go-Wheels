@@ -7,7 +7,7 @@ class Rental
 {
 private:
     string rentalId;
-    string customerId;
+    int customerId;
     string vehicleId;
     string rentalDate;
 
@@ -19,7 +19,7 @@ private:
 public:
     Rental(
         string rentalId,
-        string customerId,
+        int customerId,
         string vehicleId,
         string rentalDate,
         int numberOfDays,
@@ -27,7 +27,7 @@ public:
     );
 
     string getRentalId() const;
-    string getCustomerId() const;
+    int getCustomerId() const;
     string getVehicleId() const;
     string getRentalDate() const;
 

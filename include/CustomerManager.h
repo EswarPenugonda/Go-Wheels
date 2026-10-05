@@ -10,8 +10,8 @@ class CustomerManager {
     
     public:
         void addCustomer();
-        void displayCustomers() const;
-        Customer* findCustomer(int id);
+        void displayAllCustomers() const;
+        Customer* findCustomerById(int id);
         void updateCustomer(int id);
 };
 

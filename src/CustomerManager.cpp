@@ -20,7 +20,7 @@ void CustomerManager::addCustomer(){
     cout<<"Customer ID: "<<c.getCustomerId()<<endl;
 }
 
-void CustomerManager::displayCustomers() const{
+void CustomerManager::displayAllCustomers() const{
     if(customers.empty()){
         cout<<"No Customers Found!!"<<endl;
         return;
@@ -31,7 +31,7 @@ void CustomerManager::displayCustomers() const{
     }
 }
 
-Customer* CustomerManager::findCustomer(int id){
+Customer* CustomerManager::findCustomerById(int id){
     for(auto &customer : customers){
         if(id == customer.getCustomerId()){ 
             return &customer;
@@ -41,7 +41,7 @@ Customer* CustomerManager::findCustomer(int id){
 }
 
 void CustomerManager::updateCustomer(int id){
-    Customer* customer = findCustomer(id);
+    Customer* customer = findCustomerById(id);
     if(customer == nullptr){
         cout<<"No Customer Found with ID "<<id<<endl;
         return;

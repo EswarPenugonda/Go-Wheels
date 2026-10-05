@@ -42,7 +42,7 @@ void RentalManager::displayAllRentals() const
 }
 
 void RentalManager::displayCustomerRentals(
-    const string& customerId
+    const int& customerId
 ) const
 {
     bool found = false;

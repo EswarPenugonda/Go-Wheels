@@ -27,3 +27,4 @@ private:
     void rentVehicle();
     void returnVehicle();
 };
+
