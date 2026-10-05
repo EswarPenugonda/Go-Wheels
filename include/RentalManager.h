@@ -1,5 +1,4 @@
-#ifndef RENTAL_MANAGER_H
-#define RENTAL_MANAGER_H
+#pragma once
 
 #include "Rental.h"
 #include <vector>
@@ -27,5 +26,3 @@ public:
         const string& rentalId
     );
 };
-
-#endif

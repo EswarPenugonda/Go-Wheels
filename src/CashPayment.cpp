@@ -1,4 +1,4 @@
-#include "include/CashPayment.h"
+#include "../include/CashPayment.h"
 #include <iostream>
 using namespace std;
 

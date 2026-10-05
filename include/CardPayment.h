@@ -1,7 +1,6 @@
-#ifndef CARD_PAYMENT_H
-#define CARD_PAYMENT_H
+#pragma once
 
-#include "include/payment.h"
+#include "payment.h"
 
 class CardPayment : public Payment
 {
@@ -17,5 +16,3 @@ public:
 
     void displayPayment() const override;
 };
-
-#endif

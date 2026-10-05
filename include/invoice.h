@@ -1,11 +1,10 @@
-#ifndef INVOICE_H
-#define INVOICE_H
-using namespace std;
+#pragma once
+#include <string>
 
 class Invoice {
     private: 
         int invoiceId;
-        int rentalId;
+        std::string rentalId;
         double rentalAmount;
         double lateFee;
         double totalAmount;
@@ -13,10 +12,9 @@ class Invoice {
         static int nextInvoiceId;
     
     public:
-        Invoice(double a, double l);
+        Invoice(const std::string& rentalId, double rentalAmount, double lateFee);
         void calculateTotal();
-        void displayAmount() const;
+        void displayInvoice() const;
         int getInvoiceId() const;
-        int getTotalAmount() const;
+        double getTotalAmount() const;
 };
-#endif

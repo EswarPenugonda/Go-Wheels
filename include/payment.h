@@ -1,5 +1,4 @@
-#ifndef PAYMENT_H
-#define PAYMENT_H
+#pragma once
 #include <string>
 using namespace std;
 
@@ -17,4 +16,3 @@ class Payment{
         virtual void displayPayment() const;
         virtual ~Payment() {};
 };
-#endif

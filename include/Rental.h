@@ -1,5 +1,4 @@
-#ifndef RENTAL_H
-#define RENTAL_H
+#pragma once
 
 #include <string>
 using namespace std;
@@ -41,5 +40,3 @@ public:
 
     void displayDetails() const;
 };
-
-#endif

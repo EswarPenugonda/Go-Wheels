@@ -1,18 +1,19 @@
 #include "../include/Vehicle.h"
 #include <iostream>
+#include <string>
 
 using namespace std;
 
 Vehicle::Vehicle(
     string id,
     const string &brand,
-    const string &mode,
+    const string &model,
     double rentPerDay
 )
 {
     vehicleId = id;
     this->brand = brand;
-    model = mode;
+    this->model = model;
     this->rentPerDay = rentPerDay;
     available = true;
 }
@@ -64,4 +65,9 @@ bool Vehicle::isAvailable() const
 void Vehicle::setAvailability(bool status)
 {
     available = status;
+}
+
+void Vehicle::input()
+{
+    // Vehicle-specific details are collected by VehicleManager.
 }

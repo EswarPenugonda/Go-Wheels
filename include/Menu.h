@@ -1,5 +1,4 @@
-#ifndef MENU_H
-#define MENU_H
+#pragma once
 
 #include "VehicleManager.h"
 #include "CustomerManager.h"
@@ -24,8 +23,7 @@ public:
 private:
     void displayMainMenu();
     void customerMenu();
+    void adminMenu();
     void rentVehicle();
     void returnVehicle();
 };
-
-#endif

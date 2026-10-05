@@ -1,7 +1,6 @@
-#ifndef CASH_PAYMENT_H
-#define CASH_PAYMENT_H
+#pragma once
 
-#include "include/payment.h"
+#include "payment.h"
 
 class CashPayment : public Payment
 {
@@ -12,5 +11,3 @@ public:
 
     string getPaymentMethod() const override;
 };
-
-#endif

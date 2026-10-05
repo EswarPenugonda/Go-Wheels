@@ -14,13 +14,14 @@ protected:
     bool available;
 
 public:
-    Vehicle(string id, const string &brand, const string &mode, double rentPerDay);
+    Vehicle(string id, const string &brand, const string &model, double rentPerDay);
 
     virtual ~Vehicle();
 
     virtual double calculateRent(int days) const = 0;
 
     virtual void displayDetails() const;
+    virtual void input();
 
     string getVehicleId() const;
 

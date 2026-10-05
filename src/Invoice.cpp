@@ -1,32 +1,28 @@
-#include "include/invoice.h"
+#include "../include/invoice.h"
 #include <iostream>
-using namespace std;
 
-static int Invoice::nextInvoiceId = 1;
+int Invoice::nextInvoiceId = 1;
 
-Invoice::Invoice(int r, double a, double l){
-    this->rentalId = r;
-    this->rentalAmount = a;
-    this->lateFee = l;
-    this->invoiceId = nextInvoiceId++;
-    calculateTotalAmount();
+Invoice::Invoice(const std::string& rentalId, double rentalAmount, double lateFee)
+    : invoiceId(nextInvoiceId++), rentalId(rentalId), rentalAmount(rentalAmount),
+      lateFee(lateFee), totalAmount(0.0)
+{
+    calculateTotal();
 }
 
-void Invoice::calculateTotalAmount(){
+void Invoice::calculateTotal()
+{
     totalAmount = rentalAmount + lateFee;
 }
 
-void Invoice::displayInvoice(){
-    cout<<"Invoice:"<<endl;
-    cout<<"Invoice ID: "<<invoiceId<<endl;
-    cout<<"Rental ID: "<<rentalId<<endl;
-    cout<<"Late Fee: "<<lateFee<,endl;
-    cout<<"Total Amount: "<<totalAmount<<endl;
+void Invoice::displayInvoice() const
+{
+    std::cout << "Invoice:\nInvoice ID: " << invoiceId
+              << "\nRental ID: " << rentalId
+              << "\nRental Amount: " << rentalAmount
+              << "\nLate Fee: " << lateFee
+              << "\nTotal Amount: " << totalAmount << '\n';
 }
 
-int Invoice::getInvoiceId() const {
-    return invoiceId;
-}
-double Invoice::getTotalAmount() const {
-    return totalamount;
-}
+int Invoice::getInvoiceId() const { return invoiceId; }
+double Invoice::getTotalAmount() const { return totalAmount; }

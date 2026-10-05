@@ -95,6 +95,7 @@ void Menu::customerMenu(){
             
             case 4:
                 returnVehicle();
+                break;
 
             case 5:
             {    string customerId;
@@ -149,6 +150,7 @@ void Menu::adminMenu()
              
             case 3:
                 vehicleManager.displayAllVehicles();
+                break;
              
             case 4:
                 vehicleManager.displayAvailableVehicles();
@@ -241,7 +243,7 @@ void Menu::rentVehicle()
     cout << "Customer ID :" << customerId << "\n";
     cout << "Vehicle ID: " << vehicleId << "\n";
     cout << "Vehicle :" 
-         << vehicle->getBreand()
+         << vehicle->getBrand()
          << " "
          << vehicle->getModel()
          << "\n";
@@ -253,7 +255,7 @@ void Menu::rentVehicle()
     cout << fixed << setprecision(2);
 
     cout << "Rate per Day   : Rs."
-         << vehicle->getRentalRate()
+         << vehicle->getRentalPerDay()
          << "\n";
          
     cout << "Estimated Rent  : Rs."
@@ -284,7 +286,7 @@ void Menu::rentVehicle()
 
     rentalManager.addRental(rental);
 
-    vehicle->setAvailable(false);
+    vehicle->setAvailability(false);
 
     cout << "\n==================================\n";
     cout << "     VEHICLE RENTED SUCCESSFULLY\n";
@@ -318,7 +320,7 @@ void Menu::returnVehicle(){
         return;
     }
 
-    Vehicle* vehicle = vehicleManager.findVehicleById(rental->getCustomerId());
+    Vehicle* vehicle = vehicleManager.findVehicleById(rental->getVehicleId());
 
 
     if(vehicle == nullptr)
@@ -339,19 +341,19 @@ void Menu::returnVehicle(){
          << "\n";
 
     cout << "Customer ID    :"
-         << rental->getCustomerId();
-         <<"\n";
+         << rental->getCustomerId()
+         << "\n";
          
     cout << "Vehicle ID      :"
          << rental->getVehicleId()
          << "\n";
          
     cout << "Rental Date    :"
-         << rental->getNumberOfDays()
+         << rental->getRentalDate()
          << "\n";
        
     cout << "Rate per Day   : Rs."
-         << vehicle->getRentalRate()
+         << vehicle->getRentalPerDay()
          << "\n";
          
     char paymentConfirmation;
@@ -375,7 +377,7 @@ void Menu::returnVehicle(){
         return;
     }
 
-    vehicle->setAvailable(true);
+    vehicle->setAvailability(true);
 
     cout << "\n";
     cout << "========================================\n";
@@ -395,7 +397,7 @@ void Menu::returnVehicle(){
          << "\n";
      
     cout << "Number of Days  :"
-         << rental->getRentalDate()
+         << rental->getNumberOfDays()
          << "\n";
 
     cout << "Total Paid   : Rs."
