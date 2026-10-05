@@ -1,16 +1,18 @@
-#pragma once
-
+#ifndef CUSTOMERMANAGER_H
+#define CUSTOMERMANAGER_H
 #include "Customer.h"
 #include <vector>
-#include <string>
+using namespace std;
 
-class CustomerManager
-{
-private:
-    std::vector<Customer> customers;
-
-public:
-    void addCustomer();
-    Customer* findCustomerById(const std::string& customerId);
-    void displayAllCustomers() const;
+class CustomerManager {
+    private:
+        vector<Customer> customers;
+    
+    public:
+        void addCustomer();
+        void displayCustomers() const;
+        Customer* findCustomer(int id);
+        void updateCustomer(int id);
 };
+
+#endif

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef CUSTOMER_H
+#define CUSTOMER_H
 #include <string>
 using namespace std;
 
@@ -27,4 +28,8 @@ class Customer{
         void updatePhone(string new_phone);
         
         void updateEmail(string new_email);
+
+        void updateAddress(string new_address);
 };
+
+#endif

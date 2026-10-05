@@ -1,28 +1,86 @@
-#include "../include/CustomerManager.h"
 #include <iostream>
+#include "CustomerManager.h"
+using namespace std;
 
-void CustomerManager::addCustomer()
-{
-    std::string name, phone, email, address;
-    std::cout << "Name: "; std::cin >> name;
-    std::cout << "Phone: "; std::cin >> phone;
-    std::cout << "Email: "; std::cin >> email;
-    std::cout << "Address (use underscores for spaces): "; std::cin >> address;
-    customers.emplace_back(name, phone, email, address);
-    std::cout << "Customer registered. Customer ID: "
-              << customers.back().getCustomerId() << '\n';
+void CustomerManager::addCustomer(){
+    string name, phone, email, address;
+    cout<<"Enter name: ";
+    cin>>name;
+    cout<<"Enter Phone Number: ";
+    cin>>phone;
+    cout<<"Enter Email: ";
+    cin>>email;
+    cout<<"Enter Address: "<<endl;
+    cin>>address;
+
+    Customer c(name,phone,email,address);
+    customers.push_back(c);
+
+    cout<<"Customer added successfully!"<<endl;
+    cout<<"Customer ID: "<<c.getCustomerId()<<endl;
 }
 
-Customer* CustomerManager::findCustomerById(const std::string& customerId)
-{
-    for (Customer& customer : customers)
-        if (std::to_string(customer.getCustomerId()) == customerId)
+void CustomerManager::displayCustomers() const{
+    if(customers.empty()){
+        cout<<"No Customers Found!!"<<endl;
+        return;
+    }
+    for(auto &customer : customers){
+        customer.displayDetails();
+        cout<<"*----------*"<<endl;
+    }
+}
+
+Customer* CustomerManager::findCustomer(int id){
+    for(auto &customer : customers){
+        if(id == customer.getCustomerId()){ 
             return &customer;
+        }
+    }
     return nullptr;
 }
 
-void CustomerManager::displayAllCustomers() const
-{
-    if (customers.empty()) { std::cout << "No customers registered.\n"; return; }
-    for (const Customer& customer : customers) customer.displayDetails();
+void CustomerManager::updateCustomer(int id){
+    Customer* customer = findCustomer(id);
+    if(customer == nullptr){
+        cout<<"No Customer Found with ID "<<id<<endl;
+        return;
+    }
+    int choice;
+
+    while(true){
+        cout<<"What Do You Want To Update? "<<endl;
+        cout<<"1.Update Phone"<<endl;
+        cout<<"2.Update Email"<<endl;
+        cout<<"3.Update Address"<<endl;
+        cout<<"4.Exit"<<endl;
+    }
+    string value;
+    switch(choice)
+    {
+    case 1:
+        cout<<"Please Enter New Phone Number: ";
+        cin>>value;
+        customer->updatePhone(value);
+        break;
+    
+    case 2:
+        cout<<"Please Enter New Email: ";
+        cin>>value;
+        customer->updateEmail(value);
+        break;
+    
+    case 3:
+        cout<<"Please Enter New Address: "<<endl;;
+        cin>>value;
+        customer->updateAddress(value);
+        break;
+    
+    case 4:
+        return;
+    
+    default:
+        cout<<"Invalid Option!"<<endl;
+        break;
+    }
 }

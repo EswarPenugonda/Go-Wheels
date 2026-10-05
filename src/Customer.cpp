@@ -1,4 +1,4 @@
-#include "../include/Customer.h"
+#include "include/Customer.h"
 #include <iostream>
 using namespace std;
 
@@ -47,3 +47,7 @@ void Customer::updateEmail(string new_email){
     cout<<"*Email Updated*"<<endl;
 }
 
+void Customer::updateAddress(string new_address){
+    address = new_address;
+    cout<<"*Address updated*"<<endl;
+}
