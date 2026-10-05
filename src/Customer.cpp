@@ -47,3 +47,7 @@ void Customer::updateEmail(string new_email){
     cout<<"*Email Updated*"<<endl;
 }
 
+void Customer::updateAddress(string new_address){
+    address = new_address;
+    cout<<"*Address updated*"<<endl;
+}

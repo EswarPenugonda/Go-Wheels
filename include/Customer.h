@@ -28,6 +28,8 @@ class Customer{
         void updatePhone(string new_phone);
         
         void updateEmail(string new_email);
+
+        void updateAddress(string new_address);
 };
 
 #endif
