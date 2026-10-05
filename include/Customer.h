@@ -14,6 +14,7 @@ class Customer{
 
     public:
         Customer(string name, string phone, string email, string address);
+        Customer(int id, string name, string phone, string email, string address);
 
         int getCustomerId() const;
 
@@ -23,6 +24,8 @@ class Customer{
 
         string getEmail() const;
 
+        string getAddress() const;
+
         void displayDetails() const;
 
         void updatePhone(string new_phone);
@@ -30,6 +33,9 @@ class Customer{
         void updateEmail(string new_email);
 
         void updateAddress(string new_address);
+
+        static void setNextCustomerId(int nextId);
+        void saveToFile(ostream& out) const;
 };
 
 #endif

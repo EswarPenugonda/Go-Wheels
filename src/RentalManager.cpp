@@ -1,11 +1,18 @@
 #include "../include/RentalManager.h"
 #include <iostream>
+#include <fstream>
+#include <sstream>
 
 using namespace std;
+
+RentalManager::RentalManager() { loadFromFile(); }
+
+RentalManager::~RentalManager() { saveToFile(); }
 
 void RentalManager::addRental(const Rental& rental)
 {
     rentals.push_back(rental);
+    saveToFile();
 
     cout << "\nRental record created successfully.\n";
 }
@@ -81,6 +88,41 @@ bool RentalManager::completeRental(
     }
 
     rental->setActive(false);
+    saveToFile();
 
     return true;
+}
+
+void RentalManager::saveToFile() const
+{
+    ofstream outFile("data/rentals.txt");
+    if (!outFile.is_open()) return;
+    for (const auto& rental : rentals) rental.saveToFile(outFile);
+}
+
+void RentalManager::loadFromFile()
+{
+    rentals.clear();
+    ifstream inFile("data/rentals.txt");
+    string line;
+    while (getline(inFile, line))
+    {
+        stringstream ss(line);
+        string rentalId, customerId, vehicleId, rentalDate, expectedDate;
+        string days, total, advance, active, actualDate, actualDays, actualTotal, balancePaid;
+        getline(ss, rentalId, '|'); getline(ss, customerId, '|');
+        getline(ss, vehicleId, '|'); getline(ss, rentalDate, '|');
+        getline(ss, expectedDate, '|'); getline(ss, days, '|');
+        getline(ss, total, '|'); getline(ss, advance, '|'); getline(ss, active, '|');
+        getline(ss, actualDate, '|'); getline(ss, actualDays, '|');
+        getline(ss, actualTotal, '|'); getline(ss, balancePaid, '|');
+        if (rentalId.empty() || customerId.empty() || days.empty()) continue;
+        try {
+            rentals.emplace_back(rentalId, stoi(customerId), vehicleId, rentalDate,
+                expectedDate, stoi(days), stod(total), stod(advance), active == "1",
+                actualDate, actualDays.empty() ? 0 : stoi(actualDays),
+                actualTotal.empty() ? 0.0 : stod(actualTotal),
+                balancePaid.empty() ? 0.0 : stod(balancePaid));
+        } catch (...) { /* Ignore malformed records and keep valid data. */ }
+    }
 }

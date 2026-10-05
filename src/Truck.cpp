@@ -33,3 +33,10 @@ double Truck::getLoadCapacity() const
 {
     return loadCapacity;
 }
+
+void Truck::saveToFile(ostream &out) const
+{
+    out << "TRUCK|";
+    Vehicle::saveToFile(out);
+    out << "|" << loadCapacity << "\n";
+}

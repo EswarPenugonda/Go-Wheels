@@ -5,6 +5,8 @@
 
 #include <iostream>
 #include <iomanip>
+#include <fstream>
+#include <sstream>
 
 using namespace std;
 
@@ -15,6 +17,7 @@ using namespace std;
 
 VehicleManager::VehicleManager()
 {
+    loadFromFile();
 }
 
 
@@ -24,6 +27,8 @@ VehicleManager::VehicleManager()
 
 VehicleManager::~VehicleManager()
 {
+    saveToFile();
+
     for (Vehicle* vehicle : vehicles)
     {
         delete vehicle;
@@ -107,6 +112,7 @@ void VehicleManager::addVehicle()
 
 
     vehicles.push_back(vehicle);
+    saveToFile();
 
     cout << "\nVehicle added successfully!\n";
 }
@@ -146,6 +152,7 @@ void VehicleManager::removeVehicle()
 
             delete *it;
             vehicles.erase(it);
+            saveToFile();
 
             cout << "\nVehicle removed successfully!\n";
             return;
@@ -261,5 +268,102 @@ void VehicleManager::displayAvailableVehicles() const
 void VehicleManager::setVehicleAvailability(const string& vehicleId, bool status)
 {
     Vehicle* vehicle = findVehicleById(vehicleId);
-    if (vehicle != nullptr) vehicle->setAvailability(status);
+    if (vehicle != nullptr)
+    {
+        vehicle->setAvailability(status);
+        saveToFile();
+    }
 }
+
+void VehicleManager::saveToFile() const
+{
+    ofstream outFile("data/vehicles.txt");
+    if (!outFile.is_open())
+    {
+        return;
+    }
+
+    for (const Vehicle* vehicle : vehicles)
+    {
+        vehicle->saveToFile(outFile);
+    }
+
+    outFile.close();
+}
+
+void VehicleManager::loadFromFile()
+{
+    ifstream inFile("data/vehicles.txt");
+    if (!inFile.is_open())
+    {
+        initSampleVehicles();
+        return;
+    }
+
+    string line;
+    while (getline(inFile, line))
+    {
+        if (line.empty()) continue;
+
+        stringstream ss(line);
+        string type, id, brand, model, rentStr, availStr;
+
+        getline(ss, type, '|');
+        getline(ss, id, '|');
+        getline(ss, brand, '|');
+        getline(ss, model, '|');
+        getline(ss, rentStr, '|');
+        getline(ss, availStr, '|');
+
+        if (id.empty()) continue;
+
+        double rent = stod(rentStr);
+        bool avail = (availStr == "1");
+
+        Vehicle* vehicle = nullptr;
+
+        if (type == "CAR")
+        {
+            string seatsStr, fuel;
+            getline(ss, seatsStr, '|');
+            getline(ss, fuel, '|');
+            vehicle = new Car(id, brand, model, rent, stoi(seatsStr), fuel);
+        }
+        else if (type == "BIKE")
+        {
+            string ccStr;
+            getline(ss, ccStr, '|');
+            vehicle = new Bike(id, brand, model, rent, stoi(ccStr));
+        }
+        else if (type == "TRUCK")
+        {
+            string capStr;
+            getline(ss, capStr, '|');
+            vehicle = new Truck(id, brand, model, rent, stod(capStr));
+        }
+
+        if (vehicle != nullptr)
+        {
+            vehicle->setAvailability(avail);
+            vehicles.push_back(vehicle);
+        }
+    }
+
+    inFile.close();
+
+    if (vehicles.empty())
+    {
+        initSampleVehicles();
+    }
+}
+
+void VehicleManager::initSampleVehicles()
+{
+    vehicles.push_back(new Car("C001", "Hyundai", "Creta", 2000, 5, "Petrol"));
+    vehicles.push_back(new Car("C002", "Toyota", "Innova", 3000, 7, "Diesel"));
+    vehicles.push_back(new Bike("B001", "Royal Enfield", "Classic 350", 800, 350));
+    vehicles.push_back(new Bike("B002", "Yamaha", "R15", 600, 155));
+    vehicles.push_back(new Truck("T001", "Tata", "Ace", 1500, 1.5));
+    saveToFile();
+}
+

@@ -25,4 +25,6 @@ public:
     int getSeatingCapacity() const;
 
     string getFuelType() const;
+
+    void saveToFile(ostream& out) const override;
 };

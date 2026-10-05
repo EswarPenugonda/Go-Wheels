@@ -33,3 +33,10 @@ int Bike::getEngineCapacity() const
 {
     return engineCapacity;
 }
+
+void Bike::saveToFile(ostream &out) const
+{
+    out << "BIKE|";
+    Vehicle::saveToFile(out);
+    out << "|" << engineCapacity << "\n";
+}

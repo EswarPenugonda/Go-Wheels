@@ -34,4 +34,6 @@ public:
     bool isAvailable() const;
 
     void setAvailability(bool status);
+
+    virtual void saveToFile(ostream& out) const;
 };
