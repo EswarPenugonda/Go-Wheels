@@ -56,8 +56,38 @@ void VehicleManager::addVehicle()
     cout << "3. Bike\n";
     cout << "============================================\n";
 
-    cout << "Enter vehicle type: ";
-    cin >> choice;
+ //exception handling
+  while (true)
+  {
+    try
+    {
+        cout << "Enter vehicle type: ";
+        cin >> choice;
+
+        if (cin.fail())
+        {
+            cin.clear();
+            cin.ignore(10000, '\n');
+
+            throw invalid_argument(
+                "Vehicle type must be a number."
+            );
+        }
+
+        if (choice < 1 || choice > 3)
+        {
+            throw invalid_argument(
+                "Please enter 1, 2, or 3."
+            );
+        }
+
+        break;
+    }
+    catch (const invalid_argument& e)
+    {
+        cout << "Error: " << e.what() << "\n";
+    }
+   }
 
 
     string id, brand, model;
@@ -271,30 +301,32 @@ void VehicleManager::setVehicleAvailability(const string& vehicleId, bool status
     if (vehicle != nullptr)
     {
         vehicle->setAvailability(status);
-        saveToFile();
+        saveToFile();//update the details of the vehicle
     }
 }
 
+// Serialization: saves all vehicle objects to file
 void VehicleManager::saveToFile() const
 {
     ofstream outFile("data/vehicles.txt");
-    if (!outFile.is_open())
+    if (!outFile.is_open())//If the file couldn't be opened, the function stops.
     {
         return;
     }
 
     for (const Vehicle* vehicle : vehicles)
     {
-        vehicle->saveToFile(outFile);
+        vehicle->saveToFile(outFile);//runtime polymorphism is used individually for bike,car,truck and then respective overridden functions are called
     }
 
     outFile.close();
 }
 
+// Deserialization: reconstructs vehicle objects from file
 void VehicleManager::loadFromFile()
 {
-    ifstream inFile("data/vehicles.txt");
-    if (!inFile.is_open())
+    ifstream inFile("data/vehicles.txt");// Input file stream
+    if (!inFile.is_open()) // Initialize default data if file doesn't exist
     {
         initSampleVehicles();
         return;
@@ -320,7 +352,7 @@ void VehicleManager::loadFromFile()
         double rent = stod(rentStr);
         bool avail = (availStr == "1");
 
-        Vehicle* vehicle = nullptr;
+        Vehicle* vehicle = nullptr;//reconstructing the objects
 
         if (type == "CAR")
         {
@@ -350,13 +382,15 @@ void VehicleManager::loadFromFile()
     }
 
     inFile.close();
-
-    if (vehicles.empty())
+    
+    if (vehicles.empty())// Create default vehicles if file is empty
     {
         initSampleVehicles();
     }
 }
 
+
+// Creates initial sample vehicles
 void VehicleManager::initSampleVehicles()
 {
     vehicles.push_back(new Car("C001", "Hyundai", "Creta", 2000, 5, "Petrol"));
@@ -366,4 +400,3 @@ void VehicleManager::initSampleVehicles()
     vehicles.push_back(new Truck("T001", "Tata", "Ace", 1500, 1.5));
     saveToFile();
 }
-

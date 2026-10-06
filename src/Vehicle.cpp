@@ -4,6 +4,7 @@
 
 using namespace std;
 
+//constructor is called when admin adds a new vehicle 
 Vehicle::Vehicle(
     string id,
     const string &brand,
@@ -18,10 +19,12 @@ Vehicle::Vehicle(
     available = true;
 }
 
+// we use here virtual destructor so as to ensure delete derived and base class vehicle data if any
 Vehicle::~Vehicle()
 {
 }
 
+// Runtime Polymorphism / Function Overriding
 void Vehicle::displayDetails() const
 {
     cout << "Vehicle ID   : " << vehicleId << endl;
@@ -37,6 +40,7 @@ void Vehicle::displayDetails() const
         cout << "Rented" << endl;
 }
 
+// Getter and setter functions demonstrating encapsulation and controlled access to vehicle data.
 string Vehicle::getVehicleId() const
 {
     return vehicleId;
@@ -72,6 +76,7 @@ void Vehicle::input()
     // Vehicle-specific details are collected by VehicleManager.
 }
 
+// Serializes vehicle data into a delimited format for persistent file storage.
 void Vehicle::saveToFile(ostream &out) const
 {
     out << vehicleId << "|" << brand << "|" << model << "|" << rentPerDay << "|" << (available ? "1" : "0");
