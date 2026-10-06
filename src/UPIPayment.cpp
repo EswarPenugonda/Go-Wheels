@@ -2,6 +2,7 @@
 #include <iostream>
 using namespace std;
 
+// Constructor
 UPIPayment::UPIPayment(double amount, string paymentDate, string upiId)
     : Payment(amount, paymentDate)
 {
@@ -19,6 +20,7 @@ UPIPayment::UPIPayment(double amount, string paymentDate, string upiId)
     }
 }
 
+// Function Overriding
 void UPIPayment::processPayment()
 {
     cout << "Processing UPI payment..." << endl;
@@ -26,11 +28,13 @@ void UPIPayment::processPayment()
     cout << "Payment successful!" << endl;
 }
 
+// Function Overriding
 string UPIPayment::getPaymentMethod() const
 {
     return "UPI";
 }
 
+// Function Overriding
 void UPIPayment::displayPayment() const
 {
     Payment::displayPayment();
