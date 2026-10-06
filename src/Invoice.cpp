@@ -3,6 +3,7 @@
 
 int Invoice::nextInvoiceId = 1;
 
+// Constructor
 Invoice::Invoice(const std::string& rentalId, double rentalAmount, double lateFee)
     : invoiceId(nextInvoiceId++), rentalId(rentalId), rentalAmount(rentalAmount),
       advancePaid(0.0), remainingAmount(0.0), lateFee(lateFee), totalAmount(0.0),
@@ -28,6 +29,7 @@ Invoice::Invoice(const std::string& rentalId, double rentalAmount, double lateFe
     }
 }
 
+// Constructor
 Invoice::Invoice(const std::string& rentalId, double rentalAmount, double advancePaid, int days, const std::string& returnDate)
     : invoiceId(nextInvoiceId++), rentalId(rentalId), rentalAmount(rentalAmount),
       advancePaid(advancePaid), remainingAmount(0.0), lateFee(0.0),
@@ -56,6 +58,7 @@ Invoice::Invoice(const std::string& rentalId, double rentalAmount, double advanc
     }
 }
 
+// Encapsulation
 void Invoice::calculateTotal()
 {
     totalAmount = rentalAmount + lateFee;
@@ -77,7 +80,14 @@ void Invoice::displayInvoice() const
               << "\nReturn Date: " << returnDate << '\n';
 }
 
+// Encapsulation
 int Invoice::getInvoiceId() const { return invoiceId; }
+
+// Encapsulation
 double Invoice::getTotalAmount() const { return totalAmount; }
+
+// Encapsulation
 double Invoice::getAdvancePaid() const { return advancePaid; }
+
+// Encapsulation
 double Invoice::getRemainingAmount() const { return remainingAmount; }
