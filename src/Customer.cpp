@@ -3,25 +3,65 @@
 using namespace std;
 
 int Customer::nextCustomerId = 1;
-Customer::Customer(string name, string phone, string email, string address){
-    this->name=name;
-    this->phone=phone;
-    this->email=email;
-    this->address=address;
 
-    this->customer_id = nextCustomerId++;
+Customer::Customer(string name, string phone, string email, string address){
+    try {
+        if (name.empty())
+            throw "Name cannot be empty.";
+
+        if (phone.empty())
+            throw "Phone number cannot be empty.";
+
+        if (email.empty())
+            throw "Email cannot be empty.";
+
+        if (address.empty())
+            throw "Address cannot be empty.";
+
+        this->name=name;
+        this->phone=phone;
+        this->email=email;
+        this->address=address;
+
+        this->customer_id = nextCustomerId++;
+    }
+    catch (const char* message) {
+        cout << "Customer Error: " << message << endl;
+        throw;
+    }
 }
 
 Customer::Customer(int id, string name, string phone, string email, string address){
-    this->customer_id = id;
-    this->name = name;
-    this->phone = phone;
-    this->email = email;
-    this->address = address;
+    try {
+        if (id <= 0)
+            throw "Invalid customer ID.";
 
-    if (id >= nextCustomerId)
-    {
-        nextCustomerId = id + 1;
+        if (name.empty())
+            throw "Name cannot be empty.";
+
+        if (phone.empty())
+            throw "Phone number cannot be empty.";
+
+        if (email.empty())
+            throw "Email cannot be empty.";
+
+        if (address.empty())
+            throw "Address cannot be empty.";
+
+        this->customer_id = id;
+        this->name = name;
+        this->phone = phone;
+        this->email = email;
+        this->address = address;
+
+        if (id >= nextCustomerId)
+        {
+            nextCustomerId = id + 1;
+        }
+    }
+    catch (const char* message) {
+        cout << "Customer Error: " << message << endl;
+        throw;
     }
 }
 
@@ -55,24 +95,69 @@ void Customer::displayDetails() const {
 }
 
 void Customer::updatePhone(string new_phone){
-    phone = new_phone;
-    cout<<"*Phone Number Updated*"<<endl;
+    try {
+        if (new_phone.empty())
+            throw "Phone number cannot be empty.";
+
+        phone = new_phone;
+        cout<<"*Phone Number Updated*"<<endl;
+    }
+    catch (const char* message) {
+        cout << "Customer Error: " << message << endl;
+        throw;
+    }
 }
         
 void Customer::updateEmail(string new_email){
-    email = new_email;
-    cout<<"*Email Updated*"<<endl;
+    try {
+        if (new_email.empty())
+            throw "Email cannot be empty.";
+
+        email = new_email;
+        cout<<"*Email Updated*"<<endl;
+    }
+    catch (const char* message) {
+        cout << "Customer Error: " << message << endl;
+        throw;
+    }
 }
 
 void Customer::updateAddress(string new_address){
-    address = new_address;
-    cout<<"*Address updated*"<<endl;
+    try {
+        if (new_address.empty())
+            throw "Address cannot be empty.";
+
+        address = new_address;
+        cout<<"*Address updated*"<<endl;
+    }
+    catch (const char* message) {
+        cout << "Customer Error: " << message << endl;
+        throw;
+    }
 }
 
 void Customer::setNextCustomerId(int nextId){
-    nextCustomerId = nextId;
+    try {
+        if (nextId <= 0)
+            throw "Invalid next customer ID.";
+
+        nextCustomerId = nextId;
+    }
+    catch (const char* message) {
+        cout << "Customer Error: " << message << endl;
+        throw;
+    }
 }
 
 void Customer::saveToFile(ostream& out) const{
-    out << customer_id << "|" << name << "|" << phone << "|" << email << "|" << address << "\n";
-}
+    try {
+        if (!out)
+            throw "Unable to write customer data to file.";
+
+        out << customer_id << "|" << name << "|" << phone << "|" << email << "|" << address << "\n";
+    }
+    catch (const char* message) {
+        cout << "Customer Error: " << message << endl;
+        throw;
+    }
+}
