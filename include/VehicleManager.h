@@ -8,8 +8,11 @@ using namespace std;
 class VehicleManager
 {
 private:
+    // Encapsulation
+    // STL Vector
+    // Base-Class Pointers
     vector<Vehicle*> vehicles;
-
+    
 public:
     VehicleManager();
     ~VehicleManager();
