@@ -4,6 +4,7 @@ using namespace std;
 
 int Payment::nextPaymentId = 1;
 
+// Constructor
 Payment::Payment(double amount, string paymentDate)
 {
     try
@@ -25,6 +26,7 @@ Payment::Payment(double amount, string paymentDate)
     }
 }
 
+// Encapsulation
 void Payment::displayPayment() const
 {
     cout << "Payment ID: " << paymentId << endl;
