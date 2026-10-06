@@ -41,3 +41,10 @@ string Car::getFuelType() const
 {
     return fuelType;
 }
+
+void Car::saveToFile(ostream &out) const
+{
+    out << "CAR|";
+    Vehicle::saveToFile(out);
+    out << "|" << seatingCapacity << "|" << fuelType << "\n";
+}

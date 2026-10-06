@@ -12,6 +12,9 @@ private:
     vector<Rental> rentals;
 
 public:
+    RentalManager();
+    ~RentalManager();
+
     void addRental(const Rental& rental);
 
     Rental* findRentalById(const string& rentalId);
@@ -25,4 +28,7 @@ public:
     bool completeRental(
         const string& rentalId
     );
+
+    void saveToFile() const;
+    void loadFromFile();
 };

@@ -21,4 +21,6 @@ public:
     void displayDetails() const override;
 
     double getLoadCapacity() const;
+
+    void saveToFile(ostream& out) const override;
 };

@@ -12,6 +12,19 @@ Customer::Customer(string name, string phone, string email, string address){
     this->customer_id = nextCustomerId++;
 }
 
+Customer::Customer(int id, string name, string phone, string email, string address){
+    this->customer_id = id;
+    this->name = name;
+    this->phone = phone;
+    this->email = email;
+    this->address = address;
+
+    if (id >= nextCustomerId)
+    {
+        nextCustomerId = id + 1;
+    }
+}
+
 int Customer::getCustomerId() const {
     return customer_id;
 }
@@ -26,6 +39,10 @@ string Customer::getPhone() const {
 
 string Customer::getEmail() const {
     return email;
+}
+
+string Customer::getAddress() const {
+    return address;
 }
 
 void Customer::displayDetails() const {
@@ -51,3 +68,11 @@ void Customer::updateAddress(string new_address){
     address = new_address;
     cout<<"*Address updated*"<<endl;
 }
+
+void Customer::setNextCustomerId(int nextId){
+    nextCustomerId = nextId;
+}
+
+void Customer::saveToFile(ostream& out) const{
+    out << customer_id << "|" << name << "|" << phone << "|" << email << "|" << address << "\n";
+}

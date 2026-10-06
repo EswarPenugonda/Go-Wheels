@@ -1,6 +1,15 @@
 #include "../include/Menu.h"
 #include <iostream>
 #include <iomanip>
+#include <ctime>
+#include <memory>
+#include <limits>
+#include <sstream>
+#include <conio.h>
+#include "../include/CashPayment.h"
+#include "../include/CardPayment.h"
+#include "../include/UPIPayment.h"
+#include "../include/invoice.h"
 
 using namespace std;
 
@@ -37,8 +46,8 @@ void Menu::start()
                 break;
                 
             case 3:
-                cout << "\nThank You for using"
-                    << "Vehicle Rental Management System!\n";
+                cout << "\n***Thank You for using***\n"
+                    << "---GoWheel Rentals---\n";
                     break;
                     
             default:
@@ -118,6 +127,33 @@ void Menu::customerMenu(){
 
 void Menu::adminMenu()
 {
+    const string adminPassword = "OOPS!";
+    string enteredPassword;
+    cout << "Enter admin password: ";
+    char passwordChar;
+    while ((passwordChar = _getch()) != '\r')
+    {
+        if (passwordChar == '\b')
+        {
+            if (!enteredPassword.empty())
+            {
+                enteredPassword.pop_back();
+                cout << "\b \b";
+            }
+        }
+        else if (passwordChar >= 32 && passwordChar <= 126)
+        {
+            enteredPassword += passwordChar;
+            cout << '*';
+        }
+    }
+    cout << '\n';
+    if (enteredPassword != adminPassword)
+    {
+        cout << "Incorrect password. Access denied.\n";
+        return;
+    }
+
     int choice;
 
     do
@@ -223,12 +259,9 @@ void Menu::rentVehicle()
 
     cout << "Enter Expected Return Date (DD-MM-YYYY): ";
     cin >> expectedReturnDate;
-
-    cout << "Enter Number of Days: ";
-    cin >> numberOfDays;
-
+    numberOfDays = calculateDaysBetween(rentalDate, expectedReturnDate);
     if(numberOfDays <= 0){
-        cout << "\nNumber of days must be greater than 0.\n";
+        cout << "\nExpected return date must be valid and on/after rental date.\n";
         return ;
     }
 
@@ -274,26 +307,35 @@ void Menu::rentVehicle()
     cout << "\nEnter Rental ID: ";
     cin >> rentalId;
 
+    double advance = estimatedCost * 0.10;
+    cout << "Advance (10%): Rs. " << fixed << setprecision(2) << advance << "\n";
+    if (!handlePayment(advance, rentalDate))
+    {
+        cout << "Advance payment failed/cancelled. Rental not created.\n";
+        return;
+    }
+
     Rental rental(
         rentalId,
         customerId,
         vehicleId,
         rentalDate,
+        expectedReturnDate,
         numberOfDays,
-        estimatedCost
-
+        estimatedCost,
+        advance
     );
 
     rentalManager.addRental(rental);
 
-    vehicle->setAvailability(false);
+    vehicleManager.setVehicleAvailability(vehicleId, false);
 
     cout << "\n==================================\n";
     cout << "     VEHICLE RENTED SUCCESSFULLY\n";
     cout << "\n==================================\n";
 
-    cout << "No payment is required at this stage.\n";
-    cout << "Payment will be made when the vehicle is returnd.\n";
+    cout << "Advance paid: Rs. " << advance << "\n";
+    cout << "Remaining amount will be calculated on return.\n";
 }
 
 void Menu::returnVehicle(){
@@ -329,7 +371,18 @@ void Menu::returnVehicle(){
         return;
     }
 
-    double finalAmount = vehicle->calculateRent(rental->getNumberOfDays());
+    string returnDate;
+    cout << "Enter Return Date (DD-MM-YYYY): ";
+    cin >> returnDate;
+    int actualDays = calculateDaysBetween(rental->getRentalDate(), returnDate);
+    if (actualDays <= 0)
+    {
+        cout << "Invalid return date or date is before rental date.\n";
+        return;
+    }
+    double finalAmount = vehicle->calculateRent(actualDays);
+    double due = finalAmount - rental->getAdvancePayment();
+    if (due < 0.0) due = 0.0;
 
     cout << "\n";
     cout << "==========================================\n";
@@ -355,6 +408,9 @@ void Menu::returnVehicle(){
     cout << "Rate per Day   : Rs."
          << vehicle->getRentalPerDay()
          << "\n";
+
+    Invoice invoice(rentalId, finalAmount, rental->getAdvancePayment(), actualDays, returnDate);
+    invoice.displayInvoice();
          
     char paymentConfirmation;
     cout << "\nProceed with payment? (Y/N): ";
@@ -367,7 +423,13 @@ void Menu::returnVehicle(){
         return;
     }
 
-    cout << "\nPayment Successful!\n";
+    if (!handlePayment(due, returnDate))
+    {
+        cout << "Payment failed/cancelled. Rental remains active.\n";
+        return;
+    }
+
+    rental->setReturnDetails(returnDate, actualDays, finalAmount, due);
 
     bool success = rentalManager.completeRental(rentalId);
 
@@ -377,7 +439,7 @@ void Menu::returnVehicle(){
         return;
     }
 
-    vehicle->setAvailability(true);
+    vehicleManager.setVehicleAvailability(rental->getVehicleId(), true);
 
     cout << "\n";
     cout << "========================================\n";
@@ -397,11 +459,16 @@ void Menu::returnVehicle(){
          << "\n";
      
     cout << "Number of Days  :"
-         << rental->getNumberOfDays()
+         << rental->getActualNumberOfDays()
          << "\n";
 
-    cout << "Total Paid   : Rs."
-         << finalAmount
+    cout << "Expected Return : " << rental->getExpectedReturnDate() << "\n"
+         << "Actual Return   : " << rental->getActualReturnDate() << "\n";
+
+    cout << "Total Rent   : Rs."
+         << finalAmount << "\n"
+         << "Advance Paid : Rs." << rental->getAdvancePayment() << "\n"
+         << "Balance Paid : Rs." << due
          << "\n";
          
     cout << "Payment Status : PAID\n";
@@ -411,4 +478,54 @@ void Menu::returnVehicle(){
     cout << "================================================\n";
 
     cout << "\nVehicle returned successfully\n";
+}
+
+bool Menu::handlePayment(double amount, const string& date)
+{
+    if (amount <= 0.0)
+    {
+        cout << "No balance payment is due.\n";
+        return true;
+    }
+    int choice;
+    cout << "Payment method: 1. Cash  2. Card  3. UPI\nChoose: ";
+    cin >> choice;
+    unique_ptr<Payment> payment;
+    if (choice == 1) payment.reset(new CashPayment(amount, date));
+    else if (choice == 2)
+    {
+        string lastFour;
+        cout << "Enter last 4 digits of card: "; cin >> lastFour;
+        if (lastFour.size() != 4) { cout << "Enter exactly 4 digits.\n"; return false; }
+        payment.reset(new CardPayment(amount, date, lastFour));
+    }
+    else if (choice == 3)
+    {
+        string upiId;
+        cout << "Enter UPI ID: "; cin >> upiId;
+        payment.reset(new UPIPayment(amount, date, upiId));
+    }
+    else { cout << "Invalid payment method.\n"; return false; }
+    payment->processPayment();
+    payment->displayPayment();
+    return true;
+}
+
+int Menu::calculateDaysBetween(const string& first, const string& second)
+{
+    int d1, m1, y1, d2, m2, y2;
+    char sep1, sep2, sep3, sep4;
+    istringstream a(first), b(second);
+    if (!(a >> d1 >> sep1 >> m1 >> sep2 >> y1) || !(b >> d2 >> sep3 >> m2 >> sep4 >> y2) ||
+        sep1 != '-' || sep2 != '-' || sep3 != '-' || sep4 != '-') return -1;
+    tm start = {}, end = {};
+    start.tm_mday = d1; start.tm_mon = m1 - 1; start.tm_year = y1 - 1900;
+    end.tm_mday = d2; end.tm_mon = m2 - 1; end.tm_year = y2 - 1900;
+    time_t t1 = mktime(&start), t2 = mktime(&end);
+    if (t1 == -1 || t2 == -1) return -1;
+    if (start.tm_mday != d1 || start.tm_mon != m1 - 1 || start.tm_year != y1 - 1900 ||
+        end.tm_mday != d2 || end.tm_mon != m2 - 1 || end.tm_year != y2 - 1900) return -1;
+    double elapsed = difftime(t2, t1) / (60 * 60 * 24);
+    int days = static_cast<int>(elapsed + 0.5);
+    return days > 0 ? days : (days == 0 ? 1 : -1);
 }

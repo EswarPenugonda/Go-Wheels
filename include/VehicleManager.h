@@ -22,4 +22,8 @@ public:
     void displayAllVehicles() const;
     void displayAvailableVehicles() const;
     void setVehicleAvailability(const string& vehicleId, bool status);
+
+    void saveToFile() const;
+    void loadFromFile();
+    void initSampleVehicles();
 };

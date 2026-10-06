@@ -21,4 +21,6 @@ public:
     void displayDetails() const override;
 
     int getEngineCapacity() const;
+
+    void saveToFile(ostream& out) const override;
 };

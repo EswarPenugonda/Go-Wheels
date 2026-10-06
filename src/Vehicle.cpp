@@ -71,3 +71,8 @@ void Vehicle::input()
 {
     // Vehicle-specific details are collected by VehicleManager.
 }
+
+void Vehicle::saveToFile(ostream &out) const
+{
+    out << vehicleId << "|" << brand << "|" << model << "|" << rentPerDay << "|" << (available ? "1" : "0");
+}
