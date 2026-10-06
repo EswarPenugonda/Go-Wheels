@@ -4,6 +4,7 @@ using namespace std;
 
 int Customer::nextCustomerId = 1;
 
+// Constructor
 Customer::Customer(string name, string phone, string email, string address){
     try {
         if (name.empty())
@@ -31,6 +32,7 @@ Customer::Customer(string name, string phone, string email, string address){
     }
 }
 
+// Constructor
 Customer::Customer(int id, string name, string phone, string email, string address){
     try {
         if (id <= 0)
@@ -65,22 +67,27 @@ Customer::Customer(int id, string name, string phone, string email, string addre
     }
 }
 
+// Encapsulation
 int Customer::getCustomerId() const {
     return customer_id;
 }
 
+// Encapsulation
 string Customer::getName() const {
     return name;
 }
 
+// Encapsulation
 string Customer::getPhone() const {
     return phone;
 }
 
+// Encapsulation
 string Customer::getEmail() const {
     return email;
 }
 
+// Encapsulation
 string Customer::getAddress() const {
     return address;
 }
@@ -94,6 +101,7 @@ void Customer::displayDetails() const {
     cout<<"Address: "<<address<<endl;
 }
 
+// Encapsulation
 void Customer::updatePhone(string new_phone){
     try {
         if (new_phone.empty())
@@ -107,7 +115,8 @@ void Customer::updatePhone(string new_phone){
         throw;
     }
 }
-        
+
+// Encapsulation
 void Customer::updateEmail(string new_email){
     try {
         if (new_email.empty())
@@ -122,6 +131,7 @@ void Customer::updateEmail(string new_email){
     }
 }
 
+// Encapsulation
 void Customer::updateAddress(string new_address){
     try {
         if (new_address.empty())
@@ -136,6 +146,7 @@ void Customer::updateAddress(string new_address){
     }
 }
 
+// Static Member
 void Customer::setNextCustomerId(int nextId){
     try {
         if (nextId <= 0)
