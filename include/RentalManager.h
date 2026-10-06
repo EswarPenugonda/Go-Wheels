@@ -9,9 +9,11 @@ using namespace std;
 class RentalManager
 {
 private:
+//Vector to Store Rentals//
     vector<Rental> rentals;
 
 public:
+
     RentalManager();
     ~RentalManager();
 

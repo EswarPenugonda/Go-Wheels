@@ -3,6 +3,9 @@
 #include <string>
 using namespace std;
 
+//==================
+// Encapsulation 
+//==================
 class Rental
 {
 private:

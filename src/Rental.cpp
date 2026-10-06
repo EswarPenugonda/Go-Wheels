@@ -3,6 +3,9 @@
 
 using namespace std;
 
+//=================================================
+// Default Parameterized Constructor for New Rental
+//=================================================
 Rental::Rental(
     string rentalId,
     int customerId,
@@ -27,6 +30,11 @@ Rental::Rental(
     this->active = true;
 }
 
+// CONSTRUCTOR OVERLOADING
+
+//================================================================
+// Parameterized Constructor for Existing Rental to Update Details
+//================================================================
 Rental::Rental(
     string rentalId,
     int customerId,
@@ -58,6 +66,10 @@ Rental::Rental(
     this->balancePaid = balancePaid;
 }
 
+//========================================================
+// Getter Functions and Const Promises that Function will
+// not modify the Rental Objects
+//========================================================
 string Rental::getRentalId() const
 {
     return rentalId;
@@ -108,6 +120,10 @@ bool Rental::isActive() const
     return active;
 }
 
+//============================================
+//Setter Functions to Change/Update the Values
+//============================================
+
 void Rental::setActive(bool active)
 {
     this->active = active;
@@ -127,6 +143,8 @@ void Rental::setAdvancePayment(double advance)
 {
     this->advancePayment = advance;
 }
+
+//Constant Reference
 
 void Rental::setExpectedReturnDate(const string& date)
 {
@@ -173,6 +191,10 @@ void Rental::displayDetails() const
 
     cout << "-----------------------------\n";
 }
+
+//======================================
+//File Handling to Save Data of Rentals
+//======================================
 
 void Rental::saveToFile(ostream& out) const
 {

@@ -4,11 +4,17 @@
 #include <sstream>
 
 using namespace std;
-
+//==============================================================================
+// Constructor for Rental Manager and Loading Data From File using File Handling
+//==============================================================================
 RentalManager::RentalManager() { loadFromFile(); }
 
+//===========================================================
+// Destructor for Rental Manager with Storing Data into File
+//===========================================================
 RentalManager::~RentalManager() { saveToFile(); }
 
+// Passing Constant Reference of Object
 void RentalManager::addRental(const Rental& rental)
 {
     rentals.push_back(rental);
@@ -93,6 +99,7 @@ bool RentalManager::completeRental(
     return true;
 }
 
+//File Handling for Save and Load Data
 void RentalManager::saveToFile() const
 {
     ofstream outFile("data/rentals.txt");
@@ -117,12 +124,22 @@ void RentalManager::loadFromFile()
         getline(ss, actualDate, '|'); getline(ss, actualDays, '|');
         getline(ss, actualTotal, '|'); getline(ss, balancePaid, '|');
         if (rentalId.empty() || customerId.empty() || days.empty()) continue;
+
+        //==============================================================
+        // stoi -> string to int, stod -> string to double
+        // stoi fails if variable storing characters instead of numbers
+        //============================================================
+
+        //===========================================
+        // Exception Handling
+        //===========================================
+
         try {
             rentals.emplace_back(rentalId, stoi(customerId), vehicleId, rentalDate,
                 expectedDate, stoi(days), stod(total), stod(advance), active == "1",
                 actualDate, actualDays.empty() ? 0 : stoi(actualDays),
                 actualTotal.empty() ? 0.0 : stod(actualTotal),
                 balancePaid.empty() ? 0.0 : stod(balancePaid));
-        } catch (...) { /* Ignore malformed records and keep valid data. */ }
+        } catch (...){ /* Ignore malformed records and keep valid data. */ }
     }
 }
