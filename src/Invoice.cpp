@@ -8,7 +8,24 @@ Invoice::Invoice(const std::string& rentalId, double rentalAmount, double lateFe
       advancePaid(0.0), remainingAmount(0.0), lateFee(lateFee), totalAmount(0.0),
       days(0), returnDate("")
 {
-    calculateTotal();
+    try
+    {
+        if (rentalId.empty())
+            throw "Rental ID cannot be empty.";
+
+        if (rentalAmount < 0)
+            throw "Rental amount cannot be negative.";
+
+        if (lateFee < 0)
+            throw "Late fee cannot be negative.";
+
+        calculateTotal();
+    }
+    catch (const char* message)
+    {
+        std::cout << "Invoice Error: " << message << std::endl;
+        throw;
+    }
 }
 
 Invoice::Invoice(const std::string& rentalId, double rentalAmount, double advancePaid, int days, const std::string& returnDate)
@@ -16,14 +33,36 @@ Invoice::Invoice(const std::string& rentalId, double rentalAmount, double advanc
       advancePaid(advancePaid), remainingAmount(0.0), lateFee(0.0),
       totalAmount(0.0), days(days), returnDate(returnDate)
 {
-    calculateTotal();
+    try
+    {
+        if (rentalId.empty())
+            throw "Rental ID cannot be empty.";
+
+        if (rentalAmount < 0)
+            throw "Rental amount cannot be negative.";
+
+        if (advancePaid < 0)
+            throw "Advance paid cannot be negative.";
+
+        if (days < 0)
+            throw "Days cannot be negative.";
+
+        calculateTotal();
+    }
+    catch (const char* message)
+    {
+        std::cout << "Invoice Error: " << message << std::endl;
+        throw;
+    }
 }
 
 void Invoice::calculateTotal()
 {
     totalAmount = rentalAmount + lateFee;
     remainingAmount = totalAmount - advancePaid;
-    if (remainingAmount < 0.0) remainingAmount = 0.0;
+
+    if (remainingAmount < 0.0)
+        remainingAmount = 0.0;
 }
 
 void Invoice::displayInvoice() const
