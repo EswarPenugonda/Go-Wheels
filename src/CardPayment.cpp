@@ -4,7 +4,7 @@
 using namespace std;
 
 CardPayment::CardPayment(double amount, string paymentDate, string lastFourDigits)
-    : Payment(amount, paymentDate)
+    : Payment(amount, paymentDate)  // Inheritance
 {
     if (lastFourDigits.length() != 4)
         throw "Card number must contain exactly 4 digits.";
