@@ -4,6 +4,7 @@
 #include "include/CustomerManager.h"
 using namespace std;
 
+// Constructor
 CustomerManager::CustomerManager()
 {
     try {
@@ -14,6 +15,7 @@ CustomerManager::CustomerManager()
     }
 }
 
+// Destructor
 CustomerManager::~CustomerManager()
 {
     try {
@@ -24,6 +26,7 @@ CustomerManager::~CustomerManager()
     }
 }
 
+// Composition
 void CustomerManager::addCustomer(){
     try {
         string name, phone, email, address;
@@ -48,6 +51,7 @@ void CustomerManager::addCustomer(){
     }
 }
 
+// Encapsulation
 void CustomerManager::displayAllCustomers() const{
     try {
         if(customers.empty()){
@@ -65,6 +69,7 @@ void CustomerManager::displayAllCustomers() const{
     }
 }
 
+// Association
 Customer* CustomerManager::findCustomerById(int id){
     try {
         if (id <= 0)
@@ -84,6 +89,7 @@ Customer* CustomerManager::findCustomerById(int id){
     }
 }
 
+// Encapsulation
 void CustomerManager::updateCustomer(int id){
     try {
         Customer* customer = findCustomerById(id);
@@ -142,6 +148,7 @@ void CustomerManager::updateCustomer(int id){
     }
 }
 
+// File Handling
 void CustomerManager::saveToFile() const
 {
     try {
@@ -162,6 +169,7 @@ void CustomerManager::saveToFile() const
     }
 }
 
+// File Handling
 void CustomerManager::loadFromFile()
 {
     try {
