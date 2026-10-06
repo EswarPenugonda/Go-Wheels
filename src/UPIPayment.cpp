@@ -5,7 +5,18 @@ using namespace std;
 UPIPayment::UPIPayment(double amount, string paymentDate, string upiId)
     : Payment(amount, paymentDate)
 {
-    this->upiId = upiId;
+    try
+    {
+        if (upiId.empty())
+            throw "UPI ID cannot be empty.";
+
+        this->upiId = upiId;
+    }
+    catch (const char* message)
+    {
+        cout << "UPI Payment Error: " << message << endl;
+        throw;
+    }
 }
 
 void UPIPayment::processPayment()
