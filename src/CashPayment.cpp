@@ -3,7 +3,7 @@
 using namespace std;
 
 CashPayment::CashPayment(double amount, string paymentDate)
-    : Payment(amount, paymentDate)
+    : Payment(amount, paymentDate) // Inheritance
 {
 }
 
