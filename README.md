@@ -1,6 +1,6 @@
 # Go Wheels — Vehicle Rental Management System
 
-A Windows console application for managing a small vehicle rental business. It uses object-oriented C++ classes for cars, trucks, bikes, customers, rentals, payments, and invoices, with text files for local persistence.
+A Windows console-based C++ student project that demonstrates object-oriented programming through a vehicle rental workflow. It models cars, trucks, bikes, customers, rentals, payments, and invoices, with text files for local persistence.
 
 ## Features
 
@@ -78,14 +78,23 @@ Vehicle_Rental_Management/
 
 ### Build and run
 
-Open a terminal in the project root so the relative `data/` paths resolve correctly. Compile the sources and run the resulting program:
+Open **Git Bash** in the project root so the relative `data/` paths resolve correctly. Compile and run the program with one command:
 
-```powershell
-g++ -std=c++14 main.cpp src/Bike.cpp src/Car.cpp src/CardPayment.cpp src/CashPayment.cpp src/Customer.cpp src/CustomerManager.cpp src/Invoice.cpp src/Menu.cpp src/Payment.cpp src/Rental.cpp src/RentalManager.cpp src/Truck.cpp src/UPIPayment.cpp src/Vehicle.cpp src/VehicleManager.cpp -o GoWheels.exe
-.\GoWheels.exe
+```bash
+g++ -std=c++14 -I. main.cpp src/*.cpp -o GoWheels.exe && ./GoWheels.exe
 ```
 
-The `.exe` is generated locally by the build command and is ignored by Git; compiled binaries are not part of this repository.
+The command parts mean:
+
+| Part | What it does |
+| --- | --- |
+| `g++ -std=c++14` | Runs the C++ compiler using the C++14 standard. |
+| `-I.` | Adds the project root to the header search path, so includes such as `include/Customer.h` are found when compiling files under `src/`. |
+| `main.cpp src/*.cpp` | Compiles the program entry point and every C++ implementation file in `src/`. Keep the `*` unescaped so Git Bash expands it to the source files. |
+| `-o GoWheels.exe` | Names the compiled program `GoWheels.exe`. |
+| `&& ./GoWheels.exe` | Runs the program only when compilation succeeds. `./` runs a program from the current folder in Git Bash. |
+
+Run the command from the project root. If the compiler reports that an `include/...` header cannot be found, check that `-I.` is present and that the terminal is in the project root. The generated `.exe` is ignored by Git and is not stored in the repository.
 
 ## Using the Application
 
@@ -96,7 +105,7 @@ The `.exe` is generated locally by the build command and is ignored by Git; comp
 5. Return the vehicle with the rental ID to calculate the final bill and complete the rental.
 6. Use the admin menu to manage inventory or review customer and rental records.
 
-The demo admin password is hard-coded in `src/Menu.cpp`. Change it before distributing the application beyond a local classroom or demonstration environment.
+The admin password for this student project is `OOPS!`. Choose **Admin** from the main menu and enter the password when prompted; the characters are masked while you type.
 
 ## Data and Privacy
 
@@ -104,8 +113,12 @@ Records are stored as plain text in `data/customers.txt`, `data/vehicles.txt`, a
 
 ## Limitations and Future Improvements
 
-- The admin password is hard-coded rather than stored securely.
+- The admin password (`OOPS!`) is hard-coded for this classroom demonstration.
 - Payment classes demonstrate object-oriented design; they do not perform real payment processing.
 - Text files are suitable for a small local demonstration but do not provide database transactions or multi-user concurrency control.
 - The password input uses `<conio.h>`, so the current console implementation is Windows-oriented.
 - Possible next steps include configurable admin credentials, stronger date and input validation, a database-backed store, a graphical interface, and integration with a payment provider.
+
+## Contributors
+
+This student project was developed with contributions from a team of three members.
